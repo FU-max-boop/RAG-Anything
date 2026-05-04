@@ -78,6 +78,23 @@
 - [X] [2025.07]🎯📢 🚀 RAG-Anything now supports multimodal query capabilities, enabling enhanced RAG with seamless processing of text, images, tables, and equations.
 - [X] [2025.07]🎯📢 🎉 RAG-Anything has reached 1k🌟 stars on GitHub! Thank you for your incredible support and valuable contributions to the project.
 
+### Optional Preflight
+
+Before running document parsing or the examples, you can check local readiness
+without model calls:
+
+```bash
+python scripts/preflight_raganything.py \
+  --paths examples/sample_docs \
+  --parser mineru \
+  --output-json preflight_report.json \
+  --output-md preflight_report.md
+```
+
+The preflight checks input paths, supported file types, parser/runtime
+availability, LLM and embedding environment variables, numeric settings, and
+working/output directory writability. Use `--strict` in CI to fail on blockers.
+
 ---
 
 ## 🌟 System Overview
