@@ -95,6 +95,23 @@ The preflight checks input paths, supported file types, parser/runtime
 availability, LLM and embedding environment variables, numeric settings, and
 working/output directory writability. Use `--strict` in CI to fail on blockers.
 
+### Optional Content List Audit
+
+Before using direct `content_list` insertion, you can audit a pre-parsed list
+without parser, LightRAG, LLM, embedding, or VLM calls:
+
+```bash
+python scripts/audit_content_list.py \
+  --input examples/sample_content_list.json \
+  --output-dir examples/content_list_audit \
+  --context-window 1
+```
+
+The audit checks schema fields, image path validity, caption availability,
+table/equation aliases, page indexes, and whether multimodal items have nearby
+text context. It writes JSON, Markdown, and CSV reports. Use `--strict` in CI
+to fail when blockers are found.
+
 ---
 
 ## 🌟 System Overview
@@ -1001,6 +1018,8 @@ The `content_list` should follow the standard format with each item being a dict
 - **`img_path`**: Must be an absolute path to the image file (e.g., `/home/user/images/chart.jpg` or `C:\Users\user\images\chart.jpg`)
 - **`page_idx`**: Represents the page number where the content appears in the original document (0-based indexing)
 - **Content ordering**: Items are processed in the order they appear in the list
+- **Aliases**: Tables accept `table_body` or `table_data`; equations preserve
+  `latex`, `text`, and `text_format` when building multimodal chunks
 
 This method is particularly useful when:
 - You have content from external parsers (non-MinerU/Docling)
